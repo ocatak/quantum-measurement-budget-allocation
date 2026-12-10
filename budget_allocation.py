@@ -76,13 +76,21 @@ def optimal_n(B, d, L=1.0, lam=0.0):
 
     (i)   lam = 0 (convex in the score):  n = B, S = 1,               rate B^(-1/2)
     (ii)  lam = inf (general Lipschitz):  n* = 4 sqrt(d B),           rate B^(-1/4)
-    (iii) finite lam > 0:                 n* = 4 (L/lam)^(2/3) d^(1/3) B^(2/3), rate B^(-1/3)
+    (iii) 0 < lam <= 4L:                  n* = 4 (L/lam)^(2/3) d^(1/3) B^(2/3), rate B^(-1/3)
+    For 4L < lam < inf, both bias bounds are active over the range of S, and the
+    minimizer is whichever of the (ii) and (iii) allocations gives the smaller value
+    of the sample term plus the shot bias.
     """
     if lam == 0:
         return float(B)
+    n_ii = float(min(4 * np.sqrt(d * B), B))
     if not np.isfinite(lam):
-        return float(min(4 * np.sqrt(d * B), B))
-    return float(min(4 * (L / lam) ** (2 / 3) * d ** (1 / 3) * B ** (2 / 3), B))
+        return n_ii
+    n_iii = float(min(4 * (L / lam) ** (2 / 3) * d ** (1 / 3) * B ** (2 / 3), B))
+    if lam <= 4 * L:
+        return n_iii
+    G = lambda n: float(sample_term(n, d, L) + shot_bias_term(B / n, L, lam))
+    return n_ii if G(n_ii) < G(n_iii) else n_iii
 
 
 def allocate(B, d, delta=0.05, L=1.0, lam=0.0):
