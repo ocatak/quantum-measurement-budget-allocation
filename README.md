@@ -58,7 +58,7 @@ b_S = min{ L/(2√S), λ/(8S) }.
 | (ii) general Lipschitz (`λ = ∞`), e.g. the ramp loss | `n* = 4·√(dB)`, `S* = ¼·√(B/d)` | `B^(−1/4)` |
 | (iii) finite `λ`, e.g. `1 − (1 − \|p − y\|)²` | `n* = 4·(L/λ)^(2/3)·d^(1/3)·B^(2/3)`, `S* = B/n*` | `B^(−1/3)` |
 
-The allocation minimizes the guarantee (the terms the bound adds to the empirical risk). It does not minimize the test risk.
+The allocation minimizes the sample and shot-bias terms of the guarantee (the terms the bound adds to the empirical risk). To minimize the full guarantee exactly, replace `2L√d` by `2L√d + √(log(2/δ)/2)` in the formulas. The allocation does not minimize the test risk.
 
 ## Protocol
 
@@ -157,7 +157,7 @@ Yes. The bound holds uniformly over all two-outcome measurements `0 ≤ M ≤ I`
 Yes, if the empirical risk of the returned model is measured with new shots after training. The shots used in training add to the total cost but do not enter the bound.
 
 **Does the allocation minimize the test error?**
-No. It minimizes the guarantee, which can be computed before an experiment. When training does not use shots, the test risk depends only on `n`.
+No. It targets the guarantee, which can be computed before an experiment. When training does not use shots, the test risk depends only on `n`.
 
 **What is `d`?**
 The dimension of the Hilbert space of the data states, `d = 2^q` for `q` qubits.
