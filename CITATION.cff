@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Measurement-Budget Allocation in Quantum Learning: code and data"
+type: software
+authors:
+  - family-names: Catak
+    given-names: Ferhat Ozgur
+    affiliation: University of Stavanger
+repository-code: "https://github.com/ocatak/quantum-measurement-budget-allocation"
+url: "https://arxiv.org/abs/2608.24891"
+license: MIT
+abstract: >-
+  Code and data for a distribution-free generalization bound for binary quantum
+  classifiers whose risk is estimated from a finite number of measurement shots,
+  and for closed-form rules that split a measurement budget B = nS between the
+  number of training states n and the number of shots per state S. Includes
+  PennyLane experiments with variational quantum circuits and a learner over the
+  full class of two-outcome quantum measurements.
+keywords:
+  - quantum machine learning
+  - generalization bound
+  - finite-shot estimation
+  - shot noise
+  - measurement budget
+  - shot allocation
+  - Rademacher complexity
+  - variational quantum circuits
+  - quantum classifier
+  - learning theory
+  - PennyLane
+preferred-citation:
+  type: article
+  title: "Measurement-Budget Allocation in Quantum Learning with Finite-Shot Generalization Guarantees"
+  authors:
+    - family-names: Catak
+      given-names: Ferhat Ozgur
+      affiliation: University of Stavanger
+  year: 2026
+  url: "https://arxiv.org/abs/2608.24891"
+  identifiers:
+    - type: other
+      value: "arXiv:2608.24891"
+      description: arXiv preprint

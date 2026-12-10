@@ -1,0 +1,29 @@
+# Measurement-Budget Allocation in Quantum Learning
+
+> Code and data for the paper "Measurement-Budget Allocation in Quantum Learning with Finite-Shot Generalization Guarantees" (F. O. Catak, University of Stavanger, arXiv:2608.24891). It gives a distribution-free generalization bound for binary quantum classifiers whose empirical risk is estimated from a finite number of measurement shots, and closed-form rules for splitting a shot budget B = nS between n training states and S shots per state.
+
+Key facts:
+
+- Setting: a binary quantum classifier is a measurement operator 0 ≤ M ≤ I with score p = Tr(Mρ), estimated from S shots per state. The budget is B = nS shots.
+- Bound (Theorem 3.1): with probability at least 1 − δ, R(M) ≤ R̂_{n,S}(M) + 2L√(d/n) + b_S + L√(log(2/δ)/(2nS)) + √(log(2/δ)/(2n)), where d is the Hilbert-space dimension, L the Lipschitz constant of the loss in the score, and b_S = min{L/(2√S), λ/(8S)} the shot bias. λ is the smallest constant for which ℓ(p, y) + (λ/2)p² is convex in p.
+- The shot-fluctuation term depends only on B. Only the shot bias depends on how B is split.
+- Allocation (Theorem 3.2): for losses convex in the score (λ = 0, e.g. the absolute loss |p − y|), use n = B and S = 1, rate B^(−1/2). For losses with finite λ, n* = 4(L/λ)^(2/3) d^(1/3) B^(2/3), rate B^(−1/3). For general Lipschitz losses (e.g. the ramp loss used for margin bounds), n* = 4√(dB) and S* = ¼√(B/d), rate B^(−1/4).
+- The allocation minimizes the guarantee, which can be computed before an experiment. It does not minimize the test risk. Under the two-stage protocol (training with exact probabilities, then S fresh shots per training state), the test risk depends only on n.
+- The bound also holds after shot-based training, if the reported empirical risk uses new shots. Selecting among K measured candidates replaces log(2/δ) by log(2K/δ) in the fluctuation term.
+- Experiments (PennyLane, 2- and 4-qubit variational quantum circuits, nine synthetic 2D datasets; plus empirical risk minimization over the full measurement class on Haar-random states): the bound holds in every run. For the absolute loss it is 0.20–0.25 at the largest tested n of Experiment 6, and it exceeds the observed gap of the circuits by a factor of 49 to 260. For the full measurement class, the gap grows as √(d/n), and the bound exceeds it by a factor of 5.2 to 7.3 for d ≥ 16. For a loss concave in the score, the empirical gap is U-shaped under a fixed budget.
+
+## Code
+
+- [budget_allocation.py](https://github.com/ocatak/quantum-measurement-budget-allocation/blob/main/budget_allocation.py): the bound of Theorem 3.1 and the allocation of Theorem 3.2, numpy only, with a command-line interface (`python budget_allocation.py --budget 10000 --dim 16 --loss concave`).
+- [quantum_rademacher_finite_shot_experiments.ipynb](https://github.com/ocatak/quantum-measurement-budget-allocation/blob/main/quantum_rademacher_finite_shot_experiments.ipynb): all experiments (Experiments 0–7b).
+- [README.md](https://github.com/ocatak/quantum-measurement-budget-allocation/blob/main/README.md): setting, protocol, experiment list, file list, installation and usage.
+
+## Data
+
+- [results/](https://github.com/ocatak/quantum-measurement-budget-allocation/tree/main/results): per-configuration results (CSV).
+- [tables/](https://github.com/ocatak/quantum-measurement-budget-allocation/tree/main/tables): summary tables of the paper (CSV), including the allocation table (Table 6) and the comparison of closed-form and numerical allocations (Table 4).
+
+## Optional
+
+- [Paper on arXiv](https://arxiv.org/abs/2608.24891) (version 2 has the earlier form of Theorems 3.1 and 3.2)
+- [CITATION.cff](https://github.com/ocatak/quantum-measurement-budget-allocation/blob/main/CITATION.cff)

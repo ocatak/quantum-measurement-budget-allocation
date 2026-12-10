@@ -1,12 +1,43 @@
-# Measurement-Budget Allocation in Quantum Learning
+# Measurement-Budget Allocation in Quantum Learning: Finite-Shot Generalization Bounds
 
-Code, generated data, and figures for the paper:
+[![arXiv](https://img.shields.io/badge/arXiv-2608.24891-b31b1b.svg)](https://arxiv.org/abs/2608.24891)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10](https://img.shields.io/badge/python-3.10-blue.svg)](requirements.txt)
+[![PennyLane](https://img.shields.io/badge/PennyLane-0.42-purple.svg)](https://pennylane.ai)
+
+**How should a fixed number of quantum measurements be split between training states and shots per state?** This repository contains the code, data, and figures for the paper
 
 > **Measurement-Budget Allocation in Quantum Learning with Finite-Shot Generalization Guarantees**
 > F. Ozgur Catak, University of Stavanger.
 > arXiv: [2608.24891](https://arxiv.org/abs/2608.24891)
 
-The repository implements the finite-shot generalization bound (Theorem 3.1), the closed-form measurement-budget allocation (Theorem 3.2), and the experiments reported in the paper (Experiments 0–7).
+On quantum hardware, the output probability of a quantum classifier is estimated from a finite number of measurement shots. With a budget of `B = nS` shots, a learning experiment must choose the number of training states `n` and the number of shots per state `S`. The repository provides:
+
+- a distribution-free **generalization bound** for binary quantum classifiers with finite-shot estimation (Theorem 3.1), with separate terms for the sample error, the shot bias, and the shot fluctuation;
+- closed-form **budget allocation rules** for three classes of losses (Theorem 3.2), in [`budget_allocation.py`](budget_allocation.py);
+- reproducible **PennyLane experiments** with variational quantum circuits (VQCs) and with a learner over the full class of two-outcome quantum measurements (Experiments 0–7b).
+
+## Key results
+
+- The shot error of the empirical risk has two parts. The fluctuation part depends only on the total budget `B`. Only the bias part depends on how `B` is split.
+- For losses that are **convex in the score** (for example the absolute loss `|p − y|`), the shot bias is zero, and the best allocation is `n = B`, `S = 1`: use as many distinct training states as possible, with one shot each. The bound then decays as `B^(−1/2)`.
+- For losses with bounded curvature, `n* ∝ d^(1/3) B^(2/3)` with rate `B^(−1/3)`. For general Lipschitz losses, `n* = 4√(dB)` with rate `B^(−1/4)`.
+- In all experiments the bound holds. For the absolute loss, it is between 0.20 and 0.25 at the largest tested `n` of Experiment 6. For a learner over the full measurement class on Haar-random states, the gap grows as `√(d/n)`, and the bound exceeds it by a factor of 5.2 to 7.3 for `d ≥ 16`.
+
+## Quick start
+
+Compute the allocation and the bound for your own budget (requires only numpy):
+
+```bash
+python budget_allocation.py --budget 10000 --dim 16 --loss absolute    # n = 10000, S = 1
+python budget_allocation.py --budget 10000 --dim 16 --loss concave     # n = 5000,  S = 2
+python budget_allocation.py --budget 10000 --dim 16 --L 2 --lam inf    # general Lipschitz loss
+```
+
+```python
+from budget_allocation import allocate, generalization_bound
+n, S, bound = allocate(B=10000, d=16, L=2.0, lam=2.0)
+```
 
 ## Setting
 
@@ -63,11 +94,14 @@ Figure and table numbers refer to the revised manuscript (December 2026). arXiv 
 ## Repository contents
 
 ```
+budget_allocation.py                               bound and allocation (numpy only)
 quantum_rademacher_finite_shot_experiments.ipynb   all experiments
 results/   per-configuration results (CSV)
 tables/    summary tables (CSV)
 figures/   figures (PDF and PNG)
 requirements.txt
+CITATION.cff                                       citation metadata
+llms.txt                                           summary for language models
 ```
 
 Main output files:
@@ -110,6 +144,25 @@ Run the cells from top to bottom. Run-mode flags are in the first code cell:
 Experiments 5 and 6 depend only on the setup, theory, dataset, model, evaluation, and runner cells (sections 1–9), so they can be run without re-running Experiments 0–4. Section 17 uses only the saved results. The saved notebook has no cell outputs; all results are in `results/`, `tables/` and `figures/`.
 
 Outputs are written to `figures/`, `tables/`, and `results/`. The global seed is `GLOBAL_SEED = 42` and the confidence parameter is `δ = 0.05`.
+
+## FAQ
+
+**How many shots per training state should I use?**
+It depends on the loss. If the loss is convex in the predicted probability, shot noise does not bias the empirical risk downward, and the bound is smallest with one shot per state and as many states as the budget allows. For other losses, use the allocation of Theorem 3.2 (`budget_allocation.py`).
+
+**Does the bound apply to variational quantum circuits?**
+Yes. The bound holds uniformly over all two-outcome measurements `0 ≤ M ≤ I`, which include every parameterized circuit followed by a binary read-out. It is distribution-free, so for small circuits on structured data it is conservative.
+
+**Does it apply when the circuit is trained with shot-based gradients?**
+Yes, if the empirical risk of the returned model is measured with new shots after training. The shots used in training add to the total cost but do not enter the bound.
+
+**Does the allocation minimize the test error?**
+No. It minimizes the guarantee, which can be computed before an experiment. When training does not use shots, the test risk depends only on `n`.
+
+**What is `d`?**
+The dimension of the Hilbert space of the data states, `d = 2^q` for `q` qubits.
+
+**Keywords:** quantum machine learning, generalization bound, finite-shot estimation, shot noise, measurement budget, shot allocation, Rademacher complexity, variational quantum circuits, quantum classifier, NISQ, learning theory, PennyLane.
 
 ## Citation
 
