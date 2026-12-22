@@ -1,5 +1,6 @@
 # Measurement-Budget Allocation in Quantum Learning: Finite-Shot Generalization Bounds
 
+[![DOI](https://img.shields.io/badge/DOI-10.1140%2Fepjqt%2Fs40507--026--00623--7-blue.svg)](https://doi.org/10.1140/epjqt/s40507-026-00623-7)
 [![arXiv](https://img.shields.io/badge/arXiv-2608.24891-b31b1b.svg)](https://arxiv.org/abs/2608.24891)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10](https://img.shields.io/badge/python-3.10-blue.svg)](requirements.txt)
@@ -9,7 +10,8 @@
 
 > **Measurement-Budget Allocation in Quantum Learning with Finite-Shot Generalization Guarantees**
 > F. Ozgur Catak, University of Stavanger.
-> arXiv: [2608.24891](https://arxiv.org/abs/2608.24891)
+> EPJ Quantum Technology (2026). DOI: [10.1140/epjqt/s40507-026-00623-7](https://doi.org/10.1140/epjqt/s40507-026-00623-7)
+> Preprint: arXiv [2608.24891](https://arxiv.org/abs/2608.24891)
 
 On quantum hardware, the output probability of a quantum classifier is estimated from a finite number of measurement shots. With a budget of `B = nS` shots, a learning experiment must choose the number of training states `n` and the number of shots per state `S`. The repository provides:
 
@@ -89,7 +91,7 @@ Circuits: 2 qubits (`d = 4`) and 4 qubits (`d = 16`), `RY` angle embedding of th
 
 Section 17 redraws Figures 4–6 from the saved results and rewrites the bound columns of the Experiment 1–4 result files with the current form of Theorem 3.1.
 
-Figure and table numbers refer to the revised manuscript (December 2026). arXiv version 2 (November 2026) contains Experiments 0–5 and the earlier form of Theorems 3.1 and 3.2, with the shot term `L·√(log(4n/δ)/(2S))`. The grids of Experiments 1–4 were designed with the allocation rule of that version (function `n_star_approx`); all reported bound values use the current theorem.
+Figure and table numbers refer to the published article (EPJ Quantum Technology, 2026). arXiv version 2 (November 2026) contains Experiments 0–5 and the earlier form of Theorems 3.1 and 3.2, with the shot term `L·√(log(4n/δ)/(2S))`. The grids of Experiments 1–4 were designed with the allocation rule of that version (function `n_star_approx`); all reported bound values use the current theorem.
 
 ## Repository contents
 
@@ -167,14 +169,15 @@ The dimension of the Hilbert space of the data states, `d = 2^q` for `q` qubits.
 ## Citation
 
 ```bibtex
-@misc{catak2026measurementbudget,
-  title         = {Measurement-Budget Allocation in Quantum Learning with Finite-Shot Generalization Guarantees},
+@article{catak2026measurementbudget,
+  title         = {Measurement-budget allocation in quantum learning with finite-shot generalization guarantees},
   author        = {Catak, Ferhat Ozgur},
+  journal       = {EPJ Quantum Technology},
   year          = {2026},
+  doi           = {10.1140/epjqt/s40507-026-00623-7},
+  url           = {https://doi.org/10.1140/epjqt/s40507-026-00623-7},
   eprint        = {2608.24891},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
-  url           = {https://arxiv.org/abs/2608.24891}
+  archivePrefix = {arXiv}
 }
 ```
 

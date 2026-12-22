@@ -7,7 +7,7 @@ authors:
     given-names: Ferhat Ozgur
     affiliation: University of Stavanger
 repository-code: "https://github.com/ocatak/quantum-measurement-budget-allocation"
-url: "https://arxiv.org/abs/2608.24891"
+url: "https://doi.org/10.1140/epjqt/s40507-026-00623-7"
 license: MIT
 abstract: >-
   Code and data for a distribution-free generalization bound for binary quantum
@@ -35,8 +35,10 @@ preferred-citation:
     - family-names: Catak
       given-names: Ferhat Ozgur
       affiliation: University of Stavanger
+  journal: "EPJ Quantum Technology"
   year: 2026
-  url: "https://arxiv.org/abs/2608.24891"
+  doi: "10.1140/epjqt/s40507-026-00623-7"
+  url: "https://doi.org/10.1140/epjqt/s40507-026-00623-7"
   identifiers:
     - type: other
       value: "arXiv:2608.24891"

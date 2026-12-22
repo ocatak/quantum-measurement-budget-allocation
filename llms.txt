@@ -1,6 +1,6 @@
 # Measurement-Budget Allocation in Quantum Learning
 
-> Code and data for the paper "Measurement-Budget Allocation in Quantum Learning with Finite-Shot Generalization Guarantees" (F. O. Catak, University of Stavanger, arXiv:2608.24891). It gives a distribution-free generalization bound for binary quantum classifiers whose empirical risk is estimated from a finite number of measurement shots, and closed-form rules for splitting a shot budget B = nS between n training states and S shots per state.
+> Code and data for the paper "Measurement-Budget Allocation in Quantum Learning with Finite-Shot Generalization Guarantees" (F. O. Catak, University of Stavanger; EPJ Quantum Technology, 2026, DOI 10.1140/epjqt/s40507-026-00623-7; arXiv:2608.24891). It gives a distribution-free generalization bound for binary quantum classifiers whose empirical risk is estimated from a finite number of measurement shots, and closed-form rules for splitting a shot budget B = nS between n training states and S shots per state.
 
 Key facts:
 
@@ -25,5 +25,6 @@ Key facts:
 
 ## Optional
 
+- [Published article, EPJ Quantum Technology (2026)](https://doi.org/10.1140/epjqt/s40507-026-00623-7)
 - [Paper on arXiv](https://arxiv.org/abs/2608.24891) (version 2 has the earlier form of Theorems 3.1 and 3.2)
 - [CITATION.cff](https://github.com/ocatak/quantum-measurement-budget-allocation/blob/main/CITATION.cff)
